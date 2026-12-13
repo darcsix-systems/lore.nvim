@@ -1,0 +1,31 @@
+*lore.txt*  Neovim client for Lore: live preview, diagram help, checks and PDF export for Markdown and AsciiDoc docs
+
+==============================================================================
+CONTENTS                                                     *lore-contents*
+
+  1. Introduction ........................................ |lore-intro|
+  2. Setup ............................................... |lore-setup|
+  3. Commands ............................................ |lore-commands|
+  4. Mappings ............................................ |lore-mappings|
+
+==============================================================================
+1. INTRODUCTION                                                 *lore-intro*
+
+lore ...
+
+==============================================================================
+2. SETUP                                                        *lore-setup*
+
+>lua
+    require("lore").setup({})
+<
+
+==============================================================================
+3. COMMANDS                                                  *lore-commands*
+
+==============================================================================
+4. MAPPINGS                                                  *lore-mappings*
+
+The plugin defines no default mappings; <Plug> mappings are listed here.
+
+ vim:tw=78:ts=8:ft=help:norl:

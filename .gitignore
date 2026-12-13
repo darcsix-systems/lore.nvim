@@ -1,3 +1,4 @@
 .deps/
 result.txt
 *.log
+doc/tags

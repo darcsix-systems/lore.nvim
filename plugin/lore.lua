@@ -9,4 +9,19 @@ if vim.fn.has("nvim-0.11") == 0 then
   return
 end
 
--- Commands and <Plug> mappings go here; the plugin sets no default key maps.
+vim.api.nvim_create_user_command("Lore", function(opts)
+  require("lore.commands").run(opts)
+end, {
+  nargs = 1,
+  desc = "lore: preview | stop",
+  complete = function(lead, line)
+    if line:match("^%s*%S+%s+%S+%s") then
+      return {}
+    end
+    return require("lore.commands").complete(lead)
+  end,
+})
+
+vim.keymap.set("n", "<Plug>(lore-preview)", function()
+  require("lore.preview").open()
+end, { desc = "lore: open the preview" })

@@ -1,31 +1,114 @@
-*lore.txt*  Neovim client for Lore: live preview, diagram help, checks and PDF export for Markdown and AsciiDoc docs
+*lore.txt*  The Neovim plugin for Lore: write Markdown and AsciiDoc with Lore's live preview
 
 ==============================================================================
 CONTENTS                                                     *lore-contents*
 
   1. Introduction ........................................ |lore-intro|
-  2. Setup ............................................... |lore-setup|
-  3. Commands ............................................ |lore-commands|
-  4. Mappings ............................................ |lore-mappings|
+  2. Requirements ........................................ |lore-requirements|
+  3. Setup ............................................... |lore-setup|
+  4. Commands ............................................ |lore-commands|
+  5. Mappings ............................................ |lore-mappings|
+  6. The language server ................................. |lore-lsp|
+  7. Troubleshooting ..................................... |lore-troubleshooting|
 
 ==============================================================================
 1. INTRODUCTION                                                 *lore-intro*
 
-lore ...
+Lore (https://github.com/darcsix-systems/lore) reads, edits and exports
+technical documentation. This plugin shows the Markdown or AsciiDoc buffer you
+are editing in Lore's preview, in your browser, as you type: unsaved changes,
+diagrams, maths and all, drawn by the same code that makes Lore's PDFs.
+
+The preview follows you: it changes as you type, switches when you move to
+another Markdown or AsciiDoc buffer, and keeps the cursor line in view.
+
+Lore never saves anything; saving stays with Neovim.
 
 ==============================================================================
-2. SETUP                                                        *lore-setup*
+2. REQUIREMENTS                                          *lore-requirements*
 
->lua
-    require("lore").setup({})
+- Neovim 0.11 or newer.
+- Lore with `lore lsp`, installed with its `install.sh` so that `lore` is on
+  your PATH (or see `cmd` below).
+
+`:checkhealth lore` says what is missing.
+
+==============================================================================
+3. SETUP                                                        *lore-setup*
+
+Nothing is needed: `:Lore preview` works without setup, and nothing runs until
+you use it. To change the defaults: >lua
+
+    require("lore").setup({
+      -- How to start the language server.
+      cmd = { "lore", "lsp" },
+      -- Attach to Markdown and AsciiDoc buffers as they open, instead of
+      -- at the first preview.
+      autostart = false,
+      -- Opens the preview link. Return false and a reason when it could not;
+      -- the link is then shown to open by hand.
+      open = function(url) return vim.ui.open(url) ~= nil end,
+      -- How long the cursor rests before the preview moves to it.
+      cursor_debounce_ms = 50,
+    })
+<
+The server's configuration is the ordinary LSP config named `lore`, so
+|vim.lsp.config()| can change it too: >lua
+
+    vim.lsp.config("lore", { root_markers = { ".lore.yaml" } })
 <
 
 ==============================================================================
-3. COMMANDS                                                  *lore-commands*
+4. COMMANDS                                                  *lore-commands*
+
+                                                              *:Lore-preview*
+:Lore preview       Opens the current buffer in Lore's preview, starting the
+                    language server if it is not running. From then on, every
+                    Markdown and AsciiDoc buffer is attached. Each use opens a
+                    new browser tab: the link works once.
+
+                                                                 *:Lore-stop*
+:Lore stop          Stops the language server. The preview page says the
+                    editor has gone. Buffers opened afterwards do not start it
+                    again until the next `:Lore preview`.
 
 ==============================================================================
-4. MAPPINGS                                                  *lore-mappings*
+5. MAPPINGS                                                  *lore-mappings*
 
-The plugin defines no default mappings; <Plug> mappings are listed here.
+The plugin defines no default mappings.
+
+                                                      *<Plug>(lore-preview)*
+<Plug>(lore-preview)    Same as `:Lore preview`. For example, in
+                        `after/ftplugin/markdown.lua`: >lua
+
+    vim.keymap.set("n", "<localleader>p", "<Plug>(lore-preview)", { buffer = true })
+<
+
+==============================================================================
+6. THE LANGUAGE SERVER                                            *lore-lsp*
+
+The plugin is a thin client of `lore lsp`, which speaks the Language Server
+Protocol on standard input and output. Neovim sends it the text of each
+attached buffer; `lore.openPreview` returns a one-time link to Lore's follow
+page; `lore/cursor` tells it where the cursor is.
+
+Lore's own part of the protocol has a version. This plugin understands
+version 1. If lore reports another, the plugin says which side to update and
+stops the client.
+
+Nothing listens on the network until you ask for a preview, and then only on
+127.0.0.1.
+
+==============================================================================
+7. TROUBLESHOOTING                                    *lore-troubleshooting*
+
+"could not open a browser"   The link is shown in the message; open it
+                             yourself. It works once. Over SSH, the preview
+                             listens on the remote machine's 127.0.0.1, so
+                             forward the port or run Neovim locally.
+"lore speaks editor protocol N"
+                             lore and lore.nvim are out of step. The message
+                             says which one to update.
+Nothing happens              `:checkhealth lore`, then `:LspLog`.
 
  vim:tw=78:ts=8:ft=help:norl:

@@ -10,8 +10,9 @@ implemented twice.
 
 ## Status
 
-0.1.0: the live preview works. Diagram completion and checks, `lore check` as diagnostics, PDF export,
-search and image paste come next, as Lore's protocol grows.
+1.0.0: the live preview works, and its commands, `<Plug>` mapping and `setup()` options are the stable interface.
+Diagram completion and checks, `lore check` as diagnostics, PDF export, search and image paste come next, as Lore's
+protocol grows.
 
 ## Requirements
 
@@ -23,7 +24,7 @@ search and image paste come next, as Lore's protocol grows.
 ## Installation
 
 ```lua
-vim.pack.add({ { src = "https://github.com/darcsix-systems/lore.nvim", version = "v0.1.0" } })
+vim.pack.add({ { src = "https://github.com/darcsix-systems/lore.nvim", version = vim.version.range("^1") } })
 ```
 
 or lazy.nvim:

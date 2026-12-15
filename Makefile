@@ -4,7 +4,7 @@ NVIM ?= nvim
 test:
 	timeout -k 10 300 $(NVIM) --headless --noplugin -u tests/minimal_init.lua -c "lua MiniTest.run()" </dev/null
 
-# Against a real lore (not in CI: lore is a private repo). LORE_NVIM_LORE is the lore launcher, default `lore` on PATH.
+# Against a real lore (not in CI: it needs lore installed). LORE_NVIM_LORE is the lore launcher, default `lore` on PATH.
 integration:
 	LORE_TESTS=integration LORE_REQUIRE_INTEGRATION=1 timeout -k 10 300 $(NVIM) --headless --noplugin -u tests/minimal_init.lua -c "lua MiniTest.run()" </dev/null
 

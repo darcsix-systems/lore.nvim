@@ -28,7 +28,7 @@ Lore never saves anything; saving stays with Neovim.
 2. REQUIREMENTS                                          *lore-requirements*
 
 - Neovim 0.11 or newer.
-- Lore with `lore lsp`, installed with its `install.sh` so that `lore` is on
+- Lore 1.0.0 or newer, installed with its `install.sh` so that `lore` is on
   your PATH (or see `cmd` below).
 
 `:checkhealth lore` says what is missing.

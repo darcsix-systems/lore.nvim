@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 - **Live preview.** `:Lore preview` (and `<Plug>(lore-preview)`) starts `lore lsp` and opens Lore's follow page for the
   buffer: unsaved text, as you type, following the buffer you are in and the cursor line. `:Lore stop` stops it.

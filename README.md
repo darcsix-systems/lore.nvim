@@ -10,20 +10,20 @@ implemented twice.
 
 ## Status
 
-0.1.0 in development: the live preview works. Diagram completion and checks, `lore check` as diagnostics, PDF export,
+0.1.0: the live preview works. Diagram completion and checks, `lore check` as diagnostics, PDF export,
 search and image paste come next, as Lore's protocol grows.
 
 ## Requirements
 
 * Neovim 0.11 or newer
-* Lore with `lore lsp` (Lore after 0.7.0), installed so `lore` is on your PATH
+* [Lore](https://github.com/darcsix-systems/lore) 1.0.0 or newer, installed so `lore` is on your PATH
 
 `:checkhealth lore` says what is missing.
 
 ## Installation
 
 ```lua
-vim.pack.add({ "https://github.com/darcsix-systems/lore.nvim" })
+vim.pack.add({ { src = "https://github.com/darcsix-systems/lore.nvim", version = "v0.1.0" } })
 ```
 
 or lazy.nvim:
@@ -62,7 +62,7 @@ Options, and what to do when something goes wrong: `:help lore`.
 make test         # tests in a child Neovim, against tests/fixtures/fake_lore.py
 make check        # ADR check + behaviour traceability + tests
 make lint         # stylua --check and luacheck, when installed
-LORE_NVIM_LORE=~/lore/bin/lore.mjs make integration   # against a real lore (not in CI: lore is private)
+LORE_NVIM_LORE=~/lore/bin/lore.mjs make integration   # against a real lore (not run in CI)
 ```
 
 ## Licence

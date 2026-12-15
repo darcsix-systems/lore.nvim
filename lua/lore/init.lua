@@ -6,7 +6,7 @@
 
 local M = {}
 
-M.version = "0.1.0-dev"
+M.version = "0.1.0"
 
 --- The filetypes lore follows.
 M.filetypes = { "markdown", "asciidoc" }
